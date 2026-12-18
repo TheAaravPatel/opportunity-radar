@@ -86,9 +86,19 @@ jobs:
     needs: import
     if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
+    permissions:                 # what the deploy step's token may do
+      contents: read             # check out .github/actions
+      actions: read              # find this run's github-pages artifact
+      pages: write               # publish it
+      id-token: write            # prove the deploy comes from this workflow
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      # Our own deploy step (see .github/actions/deploy-pages): it gives every run a
+      # unique build version, so the site updates even when main has no new commit.
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout: .github/actions
       - id: deployment
-        uses: actions/deploy-pages@v5
+        uses: ./.github/actions/deploy-pages

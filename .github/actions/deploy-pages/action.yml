@@ -1,0 +1,66 @@
+# Publish the "github-pages" artifact of this workflow run to GitHub Pages.
+#
+# Why not just actions/deploy-pages? That action always uses the commit SHA as
+# the deployment's "build version", and GitHub Pages keeps the FIRST deployment
+# made for a given version. Our data lives on the `data` branch, so `main` often
+# goes days without a commit: every daily run then re-deployed the same commit
+# SHA and the live site stayed frozen at the first build (it showed
+# "Updated 23d ago" in December 2026). Here each run gets its own version
+# (commit SHA + run id + attempt), so every deploy really replaces the site.
+#
+# It makes the same three API calls as actions/deploy-pages: find the artifact,
+# create a Pages deployment, then poll its status until it is live.
+# The calling job needs `pages: write` and `id-token: write` permissions and
+# `environment: github-pages`, exactly like actions/deploy-pages.
+name: Deploy dashboard to GitHub Pages
+description: Deploy this run's github-pages artifact with a build version unique to the run.
+outputs:
+  page_url:
+    description: URL of the published site
+    value: ${{ steps.deploy.outputs.page_url }}
+runs:
+  using: composite
+  steps:
+    - id: deploy
+      uses: actions/github-script@v7
+      with:
+        script: |
+          const { owner, repo } = context.repo;
+
+          // 1. Find the artifact that actions/upload-pages-artifact made earlier in this run.
+          const { data } = await github.rest.actions.listWorkflowRunArtifacts({
+            owner, repo, run_id: context.runId, per_page: 100 });
+          const artifact = data.artifacts.find((a) => a.name === 'github-pages');
+          if (!artifact) throw new Error('No "github-pages" artifact in this run (did upload-pages-artifact run?)');
+
+          // 2. Create the deployment. The version must differ on every run (see the note above).
+          const version = `${context.sha}-${context.runId}-${process.env.GITHUB_RUN_ATTEMPT}`;
+          const created = await github.request('POST /repos/{owner}/{repo}/pages/deployments', {
+            owner, repo,
+            artifact_id: artifact.id,
+            pages_build_version: version,
+            oidc_token: await core.getIDToken(),   // proves this job may deploy (needs id-token: write)
+          });
+          core.info(`Created Pages deployment ${created.data.id} for artifact ${artifact.id}`);
+
+          // 3. Wait until it is live: up to 10 minutes, checking every 5 seconds.
+          const failed = ['deployment_failed', 'deployment_content_failed', 'deployment_cancelled', 'deployment_lost'];
+          for (let i = 0; i < 120; i++) {
+            await new Promise((resolve) => setTimeout(resolve, 5000));
+            let status;
+            try {
+              ({ data: { status } } = await github.request(
+                'GET /repos/{owner}/{repo}/pages/deployments/{deployment_id}',
+                { owner, repo, deployment_id: created.data.id }));
+            } catch (error) {
+              core.warning(`Could not read the deployment status yet: ${error.message}`);
+              continue;   // a hiccup on GitHub's side; ask again next time round
+            }
+            core.info(`Deployment status: ${status}`);
+            if (status === 'succeed') {
+              core.setOutput('page_url', created.data.page_url);
+              return;
+            }
+            if (failed.includes(status)) throw new Error(`Pages deployment ended with status "${status}"`);
+          }
+          throw new Error('Gave up after 10 minutes waiting for the Pages deployment');
