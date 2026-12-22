@@ -415,6 +415,22 @@ pages:
       to frosh, sophomores and first-time researchers. Project teaser due early Dec 2026; application Feb
       11, 2027.
 
+  # Added 2026-12-21 from suggestion #26 (discovery)
+  - id: sesur-sustainability-engineering-and-science
+    name: SESUR (Sustainability, Engineering and Science Undergraduate Research)
+    org: Stanford Doerr School of Sustainability
+    fields: [biotech, cs]
+    class_years: [freshman, sophomore, junior]
+    url: https://sesur.stanford.edu/
+    type: research program
+    render: auto
+    status_hint: active
+    deadlines:
+    - {kind: application, date: '2027-02-11', label: Application deadline (summer 2027)}
+    notes: 10-week paid summer research for Stanford undergrads of any major ($8,800 stipend plus need-based
+      supplement), Jun 21-Aug 27, 2027; project list posted December 2026; due Feb 11, 2027. Good for data/bio-adjacent
+      sustainability work.
+
 # =============================================================================
 # Employer job pages with no public job API
 # =============================================================================
