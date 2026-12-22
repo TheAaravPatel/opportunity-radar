@@ -730,3 +730,21 @@ conferences:
     undergrad_eligible: true
     notes: Pre-health conference for college students at the School of Medicine.
     last_verified: 2026-11-24 verified-search
+
+  # Added 2026-12-21 from suggestion #32 (discovery)
+  - id: wildhacks-2027
+    name: WildHacks 2027
+    type: hackathon
+    fields: [cs]
+    class_years: [freshman, sophomore, junior, senior]
+    url: https://www.wildhacks.net/
+    start: '2027-01-16'
+    end: '2027-01-16'
+    location: Evanston, IL
+    travel_covered: none
+    deadlines:
+    - {kind: registration, date: '2027-01-03', label: Registration closes}
+    notes: 'Northwestern''s student hackathon in Evanston (Chicagoland): a one-day, 150-person event on
+      January 16, 2027, open to college students 18+; registration closes January 3, 2027. The full-size
+      WildHacks returns in fall 2027.'
+    last_verified: 2026-12-13 found by weekly discovery (Claude web search) - check before relying on it
