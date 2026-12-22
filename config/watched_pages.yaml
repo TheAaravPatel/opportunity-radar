@@ -399,6 +399,22 @@ pages:
     status_hint: active
     notes: Tech Ethics & Policy fellowships and other HAI programs.
 
+  # Added 2026-12-21 from suggestion #25 (discovery)
+  - id: super-summer-undergraduate-program-on-energy
+    name: SUPER (Summer Undergraduate Program on Energy Research)
+    org: Precourt Institute for Energy / Stanford Doerr School of Sustainability
+    fields: [cs, econ]
+    class_years: [freshman, sophomore, junior]
+    url: https://explore-energy.stanford.edu/research/super
+    type: research program
+    render: auto
+    status_hint: active
+    deadlines:
+    - {kind: application, date: '2027-02-11', label: Application deadline (summer 2027)}
+    notes: Paid 10-week energy research with a faculty mentor (Jun 21-Aug 27, 2027), no prerequisites, priority
+      to frosh, sophomores and first-time researchers. Project teaser due early Dec 2026; application Feb
+      11, 2027.
+
 # =============================================================================
 # Employer job pages with no public job API
 # =============================================================================
