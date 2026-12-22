@@ -796,3 +796,19 @@ programs:
       with workshops and mock interviews led by Uber engineers. It's a good early CS step for a freshman,
       but the 2027 cohort dates aren't posted.
     last_verified: 2026-11-24 found by weekly discovery (Claude web search) - check before relying on it
+
+  # Added 2026-12-21 from suggestion #17 (discovery)
+  - id: arc-institute-arc-aixbio-fellows-program-for
+    firm: Arc Institute
+    program: Arc AIxBio Fellows Program for Undergrads
+    type: early-career program
+    fields: [cs, biotech]
+    class_years: [freshman, sophomore, junior, senior]
+    url: https://arcinstitute.org/programs/aixbio-fellows
+    location: Remote (Arc Institute, Palo Alto, CA)
+    typical_open_month: 1
+    status_hint: active
+    notes: Paid, team-based AI + biology research with Arc Institute scientists (Palo Alto), done remotely;
+      stipend plus compute. Teams of 2-3 North America-based undergrads committing 6-12 months; 2027 applications
+      expected to open in January 2027. Fits CS + biotech exactly.
+    last_verified: 2026-11-29 found by weekly discovery (Claude web search) - check before relying on it
